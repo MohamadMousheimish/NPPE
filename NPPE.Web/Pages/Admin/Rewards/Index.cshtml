@@ -62,7 +62,7 @@
                     @if (r.Status == "Requested")
                     {
                         <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap">
-                            <form method="post" asp-page-handler="Approve" onsubmit="return confirm('Issue the refund to this student now?');">
+                            <form method="post" asp-page-handler="Approve" data-confirm="@SharedLocalizer["Issue the refund to this student now?"]" onsubmit="return confirm(this.dataset.confirm);">
                                 <input type="hidden" name="id" value="@r.Id" />
                                 <button class="btn btn--primary" type="submit" style="padding:0.4rem 0.9rem; font-size:0.75rem">
                                     @SharedLocalizer["Approve & refund"]

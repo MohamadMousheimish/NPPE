@@ -20,7 +20,13 @@
                     var statusClass = p.Status == "Succeeded" ? "active" : (p.Status == "Failed" ? "cancel" : "");
                     <tr>
                         <td class="mono">@((p.PaidAt == default ? p.CreatedAt : p.PaidAt).ToString("dd MMM yyyy"))</td>
-                        <td><span class="tag @(p.PaymentType == "Subscription" ? "tag--signal" : "")">@SharedLocalizer[p.PaymentType]</span></td>
+                        <td><span class="tag @(p.PaymentType == "Subscription" ? "tag--signal" : "")">@(p.PaymentType switch
+                            {
+                                "ExamPack" => SharedLocalizer["Exam pack"],
+                                "OneTime" => SharedLocalizer["Full Access"],
+                                "Subscription" => SharedLocalizer["Monthly"],
+                                _ => SharedLocalizer[p.PaymentType]
+                            })</span></td>
                         <td class="mono">@p.Amount.ToString("0.00") @p.Currency</td>
                         <td><span class="status-badge @statusClass">@SharedLocalizer[p.Status]</span></td>
                     </tr>

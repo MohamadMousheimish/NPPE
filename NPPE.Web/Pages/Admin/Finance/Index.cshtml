@@ -69,7 +69,7 @@
 
     <!-- GST/HST threshold gauge -->
     <div class="gauge-card" data-reveal>
-        <span class="reg tl">+ FIN-01</span><span class="reg tr">CRA · GST/HST</span>
+        <span class="reg tl">+ FIN-01</span><span class="reg tr">@SharedLocalizer["CRA · GST/HST"]</span>
         <div class="gauge-head">
             <span class="lbl">@SharedLocalizer["GST/HST registration threshold"]</span>
             <button class="info-btn" id="taxInfo" type="button" aria-label="@SharedLocalizer["What is this?"]">i</button>
@@ -130,7 +130,7 @@
     <div class="kpi-grid four" data-reveal>
         <div class="kpi"><div class="k">@SharedLocalizer["Exam packs sold"]</div><div class="v">@s.ExamPackCount</div><div class="d">@SharedLocalizer[s.PeriodLabel]</div></div>
         <div class="kpi"><div class="k">@SharedLocalizer["Exams unlocked"]</div><div class="v">@s.ExamsSold</div><div class="d">@SharedLocalizer["across sold packs"]</div></div>
-        <div class="kpi"><div class="k">@SharedLocalizer["Pack buyers"]</div><div class="v">@s.ExamPackBuyers</div><div class="d">@SharedLocalizer["all time"]</div></div>
+        <div class="kpi"><div class="k">@SharedLocalizer["Pack buyers"]</div><div class="v">@s.ExamPackBuyers</div><div class="d">@SharedLocalizer["All time"].Value.ToLower(System.Globalization.CultureInfo.CurrentCulture)</div></div>
         <div class="kpi"><div class="k">@SharedLocalizer["Net margin"]</div><div class="v">@netMargin.ToString("N1")%</div><div class="d">@SharedLocalizer[s.PeriodLabel]</div></div>
     </div>
 
@@ -153,7 +153,7 @@
             @if (s.SubscriptionRevenue > 0)
             {
                 <div class="split">
-                    <div class="row"><span>@SharedLocalizer["Subscription — Monthly"] <span class="anno">@SharedLocalizer["(legacy)"]</span></span><span class="amt">@Model.Money(s.SubscriptionRevenue) · @s.ActiveSubscribers @SharedLocalizer["active"]</span></div>
+                    <div class="row"><span>@SharedLocalizer["Subscription — Monthly"] <span class="anno">@SharedLocalizer["(legacy)"]</span></span><span class="amt">@Model.Money(s.SubscriptionRevenue) · @s.ActiveSubscribers @SharedLocalizer["Active"].Value.ToLower(System.Globalization.CultureInfo.CurrentCulture)</span></div>
                     <div class="track"><i class="sub" style="width:@Model.Pct(s.SubscriptionRevenue, grossSplit).ToString(System.Globalization.CultureInfo.InvariantCulture)%"></i></div>
                 </div>
             }
@@ -192,7 +192,7 @@
     <!-- revenue over time -->
     <div class="chart" data-reveal>
         <h3 style="font-size:1.05rem">@SharedLocalizer["Revenue over time"]</h3>
-        <div class="psub">@SharedLocalizer["Monthly gross"] · <span style="color:var(--signal)">▮ @SharedLocalizer["exam packs"]</span>@if (s.OneTimeRevenue > 0 || s.SubscriptionRevenue > 0) {<text> &nbsp; <span style="color:var(--ink)">▮ @SharedLocalizer["one-time"]</span> &nbsp; <span style="color:var(--slate-2)">▮ @SharedLocalizer["subscription"]</span></text>}</div>
+        <div class="psub">@SharedLocalizer["Monthly gross"] · <span style="color:var(--signal)">▮ @SharedLocalizer["Exam packs"].Value.ToLower(System.Globalization.CultureInfo.CurrentCulture)</span>@if (s.OneTimeRevenue > 0 || s.SubscriptionRevenue > 0) {<text> &nbsp; <span style="color:var(--ink)">▮ @SharedLocalizer["One-time"].Value.ToLower(System.Globalization.CultureInfo.CurrentCulture)</span> &nbsp; <span style="color:var(--slate-2)">▮ @SharedLocalizer["Subscription"].Value.ToLower(System.Globalization.CultureInfo.CurrentCulture)</span></text>}</div>
         @if (s.OverTime.Any())
         {
             <div class="bars">
@@ -270,7 +270,7 @@
 <div class="modal-wrap" id="taxModal">
     <div class="modal">
         <div class="mh">
-            <span class="eyebrow eyebrow--signal">CRA · GST/HST</span>
+            <span class="eyebrow eyebrow--signal">@SharedLocalizer["CRA · GST/HST"]</span>
             <button class="mx" id="taxClose" type="button" aria-label="@SharedLocalizer["Close"]">&times;</button>
         </div>
         <h2>@Html.Raw(SharedLocalizer["The CA$30,000 <em>threshold</em>"])</h2>

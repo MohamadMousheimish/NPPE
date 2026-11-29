@@ -16,7 +16,7 @@
             </div>
             <input type="hidden" name="Input.Options[@i].Id" value="@(option.Id?.ToString() ?? "")" />
             <span class="field__wrap">
-                <textarea class="field__input" name="Input.Options[@i].Text" rows="2" placeholder="Option @label">@option.Text</textarea>
+                <textarea class="field__input" name="Input.Options[@i].Text" rows="2" placeholder="@SharedLocalizer["Option"] @label">@option.Text</textarea>
             </span>
             @{
                 var errorMessage = ViewData.ModelState.TryGetValue($"Input.Options[{i}].Text", out var entry) && entry.Errors.Count > 0

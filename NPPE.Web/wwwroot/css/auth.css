@@ -52,7 +52,7 @@
 .titleblock .cell:first-child { border-left: 0; }
 .titleblock .k { display: block; font-size: 0.58rem; letter-spacing: 0.16em; color: var(--slate-2);
     text-transform: uppercase; margin-bottom: 0.2rem; }
-.titleblock .v { font-size: 0.82rem; color: var(--paper); }
+.titleblock .v { font-size: 0.82rem; color: var(--paper); text-transform: uppercase; }
 .titleblock .v .live-dot { margin-right: 0.4rem; vertical-align: middle; }
 
 /* ---- RIGHT: form ---- */

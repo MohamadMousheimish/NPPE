@@ -14,7 +14,7 @@
 <section class="result-hero @(pass ? "pass" : "fail")" data-animate data-reveal style="margin-top:1rem">
     <div class="result-ring @(pass ? "pass" : "fail")">
         <svg viewBox="0 0 148 148"><circle class="track" cx="74" cy="74" r="66"></circle><circle class="fill" cx="74" cy="74" r="66" data-pct="@pct" data-circ="414.7"></circle></svg>
-        <div class="ctr"><div class="pct">@pct%</div><div class="lb">@SharedLocalizer["Score"]</div></div>
+        <div class="ctr"><div class="pct">@pct%</div><div class="lb">@SharedLocalizer["SCORE"]</div></div>
     </div>
     <div class="result-verdict @(pass ? "pass" : "fail")">
         <span class="eyebrow @(pass ? "eyebrow--signal" : "")">@(pass ? SharedLocalizer["Passed"] : SharedLocalizer["Below the 65% line"])</span>

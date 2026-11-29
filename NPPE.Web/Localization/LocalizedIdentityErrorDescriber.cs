@@ -46,4 +46,17 @@ public class LocalizedIdentityErrorDescriber : IdentityErrorDescriber
 
     public override IdentityError InvalidEmail(string? email) =>
         new() { Code = nameof(InvalidEmail), Description = _l["Email is invalid."] };
+
+    // Errors a user can still reach through registration, Google sign-in or a save race.
+    public override IdentityError InvalidUserName(string? userName) =>
+        new() { Code = nameof(InvalidUserName), Description = _l["This email can't be used as a username. Please use a different address."] };
+
+    public override IdentityError LoginAlreadyAssociated() =>
+        new() { Code = nameof(LoginAlreadyAssociated), Description = _l["This Google account is already linked to another user."] };
+
+    public override IdentityError ConcurrencyFailure() =>
+        new() { Code = nameof(ConcurrencyFailure), Description = _l["Your account was changed elsewhere. Please try again."] };
+
+    public override IdentityError DefaultError() =>
+        new() { Code = nameof(DefaultError), Description = _l["Something went wrong. Please try again."] };
 }

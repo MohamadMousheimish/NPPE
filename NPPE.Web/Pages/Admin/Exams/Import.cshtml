@@ -14,7 +14,8 @@
         ["option"] = SharedLocalizer["Option"].Value,
         ["question"] = SharedLocalizer["Question"].Value,
         ["needsFix"] = SharedLocalizer["Needs a fix"].Value,
-        ["titleRequired"] = SharedLocalizer["Please enter an exam title."].Value
+        ["titleRequired"] = SharedLocalizer["Please enter an exam title."].Value,
+        ["uploadFailed"] = SharedLocalizer["Upload failed. Please try again."].Value
     };
 }
 
@@ -82,7 +83,7 @@
     <!-- STEP 3 · Review -->
     <div class="wpanel" data-step="3">
         <div class="wchip" id="summary">
-            <span><b id="cQ">0</b> @SharedLocalizer["questions"]</span>
+            <span><b id="cQ">0</b> @SharedLocalizer["Questions"].Value.ToLower(System.Globalization.CultureInfo.CurrentCulture)</span>
             <span><b id="cO">0</b> @SharedLocalizer["options"]</span>
             <span class="flagged" id="cFlagWrap"><b id="cFlag">0</b> @SharedLocalizer["flagged"]</span>
         </div>

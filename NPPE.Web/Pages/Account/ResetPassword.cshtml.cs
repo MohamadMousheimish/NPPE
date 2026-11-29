@@ -47,7 +47,6 @@ namespace NPPE.Web.Pages.Account
             var result = await _userManager.ResetPasswordAsync(user, Input.Code, Input.Password);
             if (result.Succeeded)
             {
-                TempData["SuccessMessage"] = "Your password has been reset successfully.";
                 return RedirectToPage("./ResetPasswordConfirmation");
             }
 

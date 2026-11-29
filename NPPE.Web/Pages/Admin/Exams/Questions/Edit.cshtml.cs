@@ -87,9 +87,13 @@ namespace NPPE.Web.Pages.Admin.Exams.Questions
             public Guid Id { get; set; }
             public Guid ExamId { get; set; }
 
-            [Required] public string Text { get; set; } = string.Empty;
-            [Required] public string ExplanationForCorrect { get; set; } = string.Empty;
-            [Required] public string ExplanationForIncorrect { get; set; } = string.Empty;
+            [Required(ErrorMessage = "Question text is required.")]
+            [StringLength(2000, ErrorMessage = "Question text is too long.")]
+            public string Text { get; set; } = string.Empty;
+            [Required(ErrorMessage = "Feedback for correct answer is required.")]
+            public string ExplanationForCorrect { get; set; } = string.Empty;
+            [Required(ErrorMessage = "Feedback for incorrect answer is required.")]
+            public string ExplanationForIncorrect { get; set; } = string.Empty;
             public List<OptionInput> Options { get; set; } = new();
         }
 

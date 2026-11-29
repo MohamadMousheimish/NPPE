@@ -32,7 +32,7 @@
             <div class="adm-row">
                 <span class="q-num">@n.ToString("D2")</span>
                 <div>
-                    <div class="code">EXAM</div>
+                    <div class="code">@SharedLocalizer["Exam"].Value.ToUpper(System.Globalization.CultureInfo.CurrentCulture)</div>
                     <h3>@exam.Title</h3>
                 </div>
                 <span class="grow"></span>

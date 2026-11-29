@@ -54,10 +54,10 @@ namespace NPPE.Web.Pages.Admin.Exams
             public Guid Id { get; set; }
 
             [Required(ErrorMessage = "Title is required.")]
-            [StringLength(200)]
+            [StringLength(200, ErrorMessage = "Title cannot exceed 200 characters.")]
             public string Title { get; set; } = string.Empty;
 
-            [StringLength(2000)]
+            [StringLength(2000, ErrorMessage = "Description is too long.")]
             public string Description { get; set; } = string.Empty;
 
             public bool IsActive { get; set; }

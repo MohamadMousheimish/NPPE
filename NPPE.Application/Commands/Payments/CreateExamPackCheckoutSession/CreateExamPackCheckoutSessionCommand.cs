@@ -17,6 +17,14 @@ public record CreateExamPackCheckoutSessionCommand : IRequest<string>
     public string PackId { get; init; } = string.Empty;
     public string SuccessUrl { get; init; } = string.Empty;
     public string CancelUrl { get; init; } = string.Empty;
+
+    /// <summary>Optional localized product name/description shown on Stripe Checkout and the
+    /// receipt (the web layer passes the visitor's language); falls back to English.</summary>
+    public string? ProductName { get; init; }
+    public string? ProductDescription { get; init; }
+
+    /// <summary>Stripe Checkout UI language (e.g. "en", "fr-CA"); null lets Stripe auto-detect.</summary>
+    public string? Locale { get; init; }
 }
 
 public class CreateExamPackCheckoutSessionCommandHandler
@@ -75,6 +83,7 @@ public class CreateExamPackCheckoutSessionCommandHandler
             Mode = "payment",
             PaymentMethodTypes = ["card"],
             CustomerEmail = user.Email,
+            Locale = string.IsNullOrWhiteSpace(request.Locale) ? "auto" : request.Locale,
             LineItems =
             [
                 new SessionLineItemOptions
@@ -85,8 +94,10 @@ public class CreateExamPackCheckoutSessionCommandHandler
                         UnitAmount = pack.PriceCents,
                         ProductData = new SessionLineItemPriceDataProductDataOptions
                         {
-                            Name = PricingPlans.PackProductName(pack),
-                            Description = PricingPlans.PackProductDescription(pack)
+                            Name = string.IsNullOrWhiteSpace(request.ProductName)
+                                ? PricingPlans.PackProductName(pack) : request.ProductName,
+                            Description = string.IsNullOrWhiteSpace(request.ProductDescription)
+                                ? PricingPlans.PackProductDescription(pack) : request.ProductDescription
                         }
                     },
                     Quantity = 1

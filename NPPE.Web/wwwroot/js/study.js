@@ -10,7 +10,8 @@
     if (timeEl) {
         var words = (reader.innerText || "").trim().split(/\s+/).length;
         var mins = Math.max(1, Math.round(words / 200));
-        timeEl.textContent = mins + " min read";
+        var fmt = timeEl.getAttribute("data-readtime-format") || "{0} min read";
+        timeEl.textContent = fmt.replace("{0}", mins);
     }
 
     // ---- table of contents from h2 headings ----

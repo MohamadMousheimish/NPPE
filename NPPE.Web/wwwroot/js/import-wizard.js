@@ -75,7 +75,7 @@
                     goStep(2);
                 }, wait);
             })
-            .catch(function () { loader.hidden = true; dropzone.hidden = false; fileName.hidden = true; showUploadError("Upload failed. Please try again."); });
+            .catch(function () { loader.hidden = true; dropzone.hidden = false; fileName.hidden = true; showUploadError(t.uploadFailed || "Upload failed. Please try again."); });
     }
 
     /* ---------- step nav ---------- */

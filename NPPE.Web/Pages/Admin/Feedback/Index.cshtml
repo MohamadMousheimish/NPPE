@@ -53,7 +53,7 @@
                                     @(f.IsApproved ? SharedLocalizer["Unapprove"] : SharedLocalizer["Approve"])
                                 </button>
                             </form>
-                            <form method="post" asp-page-handler="Delete" onsubmit="return confirm('@SharedLocalizer["Delete this review?"]');">
+                            <form method="post" asp-page-handler="Delete" data-confirm="@SharedLocalizer["Delete this review?"]" onsubmit="return confirm(this.dataset.confirm);">
                                 <input type="hidden" name="id" value="@f.Id" />
                                 <button class="btn btn--danger" type="submit" style="padding:0.35rem 0.7rem; font-size:0.7rem">@SharedLocalizer["Delete"]</button>
                             </form>

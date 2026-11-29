@@ -36,9 +36,7 @@ namespace NPPE.Web.Pages.Account
             var user = await _userManager.FindByEmailAsync(Input.Email);
             if (user == null)
             {
-                // Don't reveal that email doesn't exist (security best practice)
-                // Just show success message either way
-                TempData["StatusMessage"] = "If your email is registered, you will receive a password reset link.";
+                // Don't reveal that the email doesn't exist — same confirmation page either way.
                 return RedirectToPage("./ForgotPasswordConfirmation");
             }
 
@@ -56,7 +54,6 @@ namespace NPPE.Web.Pages.Account
                 $"<p>{_localizer["If you didn't request this, you can safely ignore this email."]}</p>";
             await _emailSender.SendEmailAsync(user.Email!, subject, body);
 
-            TempData["StatusMessage"] = "If your email is registered, you will receive a password reset link.";
             return RedirectToPage("./ForgotPasswordConfirmation");
         }
 

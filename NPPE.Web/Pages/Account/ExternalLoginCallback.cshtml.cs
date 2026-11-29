@@ -26,7 +26,8 @@ namespace NPPE.Web.Pages.Account
 
             if (remoteError != null)
             {
-                TempData["ErrorMessage"] = $"Error from external provider: {remoteError}";
+                // remoteError is provider-supplied text: log-worthy, not user-facing.
+                TempData["ErrorMessage"] = "Google sign-in was cancelled or failed. Please try again.";
                 return RedirectToPage("./Login");
             }
 

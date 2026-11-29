@@ -38,7 +38,7 @@
             if (outOfAttempts)
             {
                 <div class="exam-card is-locked" data-reveal data-reveal-delay="@(((i - 1) % 3) * 60)">
-                    <div class="exam-card__top"><span class="code">EXAM @i.ToString("D2")</span><span class="tag">@SharedLocalizer["No attempts left"]</span></div>
+                    <div class="exam-card__top"><span class="code">@SharedLocalizer["Exam"].Value.ToUpper(System.Globalization.CultureInfo.CurrentCulture) @i.ToString("D2")</span><span class="tag">@SharedLocalizer["No attempts left"]</span></div>
                     <div class="exam-card__body">
                         <h3>@exam.Title</h3>
                         <p>@exam.Description</p>
@@ -50,7 +50,7 @@
             else
             {
                 <a class="exam-card" asp-page="Take" asp-route-id="@exam.Id" data-reveal data-reveal-delay="@(((i - 1) % 3) * 60)">
-                    <div class="exam-card__top"><span class="code">EXAM @i.ToString("D2")</span><span class="tag tag--pass">@SharedLocalizer["{0} attempts left", exam.AttemptsRemaining]</span></div>
+                    <div class="exam-card__top"><span class="code">@SharedLocalizer["Exam"].Value.ToUpper(System.Globalization.CultureInfo.CurrentCulture) @i.ToString("D2")</span><span class="tag tag--pass">@SharedLocalizer["{0} attempts left", exam.AttemptsRemaining]</span></div>
                     <div class="exam-card__body">
                         <h3>@exam.Title</h3>
                         <p>@exam.Description</p>

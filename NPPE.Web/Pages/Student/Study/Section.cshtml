@@ -1,7 +1,7 @@
 @page
 @model NPPE.Web.Pages.Student.Study.SectionModel
 @{
-    ViewData["Title"] = Model.Section.Title + " · " + SharedLocalizer["Study Hub"].Value;
+    ViewData["Title"] = SharedLocalizer[Model.Section.Title].Value + " · " + SharedLocalizer["Study Hub"].Value;
     ViewData["ActiveNav"] = "study";
     var culture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.ToLowerInvariant();
     // French readers get the translated body partial; falls back to English otherwise.
@@ -21,7 +21,7 @@
     <div class="reader-meta">
         <span><b>@Model.Section.WeightPercent%</b> @SharedLocalizer["weight"]</span>
         <span><b>@Model.Section.QuestionRange</b></span>
-        <span class="reader-time" data-readtime>—</span>
+        <span class="reader-time" data-readtime data-readtime-format="@SharedLocalizer["{0} min read"]">—</span>
     </div>
 </div>
 

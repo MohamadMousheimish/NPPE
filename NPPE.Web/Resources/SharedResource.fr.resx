@@ -975,9 +975,6 @@
   <data name="Practice" xml:space="preserve">
     <value>Pratiquer</value>
   </data>
-  <data name="Practice exams" xml:space="preserve">
-    <value>Examens pratiques</value>
-  </data>
   <data name="Prepare" xml:space="preserve">
     <value>Préparer</value>
   </data>
@@ -1031,9 +1028,6 @@
   </data>
   <data name="Resend confirmation link" xml:space="preserve">
     <value>Renvoyer le lien de confirmation</value>
-  </data>
-  <data name="Score" xml:space="preserve">
-    <value>Score</value>
   </data>
   <data name="Section" xml:space="preserve">
     <value>Section</value>
@@ -1263,17 +1257,8 @@
   <data name="across sold packs" xml:space="preserve">
     <value>sur les forfaits vendus</value>
   </data>
-  <data name="active" xml:space="preserve">
-    <value>actif</value>
-  </data>
-  <data name="all time" xml:space="preserve">
-    <value>depuis le début</value>
-  </data>
   <data name="closed-book exam" xml:space="preserve">
     <value>examen à livre fermé</value>
-  </data>
-  <data name="exam packs" xml:space="preserve">
-    <value>forfaits d'examens</value>
   </data>
   <data name="licence on the line" xml:space="preserve">
     <value>permis en jeu</value>
@@ -1287,17 +1272,8 @@
   <data name="of the exam" xml:space="preserve">
     <value>de l'examen</value>
   </data>
-  <data name="one-time" xml:space="preserve">
-    <value>paiement unique</value>
-  </data>
   <data name="options" xml:space="preserve">
     <value>options</value>
-  </data>
-  <data name="questions" xml:space="preserve">
-    <value>questions</value>
-  </data>
-  <data name="subscription" xml:space="preserve">
-    <value>abonnement</value>
   </data>
   <data name="verified." xml:space="preserve">
     <value>vérifié.</value>
@@ -1713,4 +1689,67 @@
   <data name="Full refund within 7 days if you haven't started an exam." xml:space="preserve"><value>Remboursement complet dans les 7 jours si vous n'avez commencé aucun examen.</value></data>
   <data name="2-Exam Pack" xml:space="preserve"><value>forfait de 2 examens</value></data>
   <data name="3-Exam Pack" xml:space="preserve"><value>forfait de 3 examens</value></data>
+  <data name="Law for Professional Practice" xml:space="preserve"><value>Droit de la pratique professionnelle</value></data>
+  <data name="Professional Law" xml:space="preserve"><value>Droit professionnel</value></data>
+  <data name="Regulation &amp; Discipline Processes" xml:space="preserve"><value>Processus de réglementation et de discipline</value></data>
+  <data name="What it means to hold professional status — the profession's relationship with society, self-regulation, and why engineering and geoscience matter to the public." xml:space="preserve"><value>Ce que signifie détenir un statut professionnel — la relation de la profession avec la société, l'autoréglementation et l'importance du génie et de la géoscience pour le public.</value></data>
+  <data name="How professionals reason about right and wrong — the role of ethics, the classical theories, the Code of Ethics, and a repeatable method for resolving dilemmas." xml:space="preserve"><value>Comment les professionnels distinguent le bien du mal — le rôle de l'éthique, les théories classiques, le code de déontologie et une méthode reproductible pour résoudre les dilemmes.</value></data>
+  <data name="The largest section: accountability and standards of practice, duties to employers and clients, risk and insurance, the environment, software liability, stamping, and whistleblowing." xml:space="preserve"><value>La section la plus importante : responsabilité et normes d'exercice, obligations envers les employeurs et les clients, risques et assurance, environnement, responsabilité liée aux logiciels, apposition du sceau et dénonciation.</value></data>
+  <data name="The legal foundations every professional needs: the Canadian legal system, contracts and torts, business and employment law, dispute resolution, intellectual property, and more." xml:space="preserve"><value>Les fondements juridiques dont tout professionnel a besoin : le système juridique canadien, les contrats et la responsabilité délictuelle, le droit des affaires et de l'emploi, le règlement des différends, la propriété intellectuelle, et plus encore.</value></data>
+  <data name="The Acts, regulations and bylaws that govern the professions — admission and licensing, illegal practice, misuse of title, and the role of technical societies." xml:space="preserve"><value>Les lois, règlements et règlements administratifs qui régissent les professions — admission et délivrance des permis, exercice illégal, usurpation de titre et rôle des sociétés techniques.</value></data>
+  <data name="How members and firms are held to account: complaints and discipline procedures, practice review of individuals and firms, and continuing professional development." xml:space="preserve"><value>Comment les membres et les firmes rendent des comptes : plaintes et procédures disciplinaires, examen de l'exercice des personnes et des firmes, et perfectionnement professionnel continu.</value></data>
+  <data name="Definition &amp; interpretation of professional status" xml:space="preserve"><value>Définition et interprétation du statut professionnel</value></data>
+  <data name="Roles &amp; responsibilities of professionals in society" xml:space="preserve"><value>Rôles et responsabilités des professionnels dans la société</value></data>
+  <data name="Professions in Canada — definitions &amp; scopes of practice" xml:space="preserve"><value>Les professions au Canada — définitions et champs d'exercice</value></data>
+  <data name="The value of the professions to society" xml:space="preserve"><value>La valeur des professions pour la société</value></data>
+  <data name="The role of ethics in society; cultures &amp; customs" xml:space="preserve"><value>Le rôle de l'éthique dans la société; cultures et coutumes</value></data>
+  <data name="Ethical theories and principles" xml:space="preserve"><value>Théories et principes éthiques</value></data>
+  <data name="Codes of Ethics of engineers &amp; geoscientists" xml:space="preserve"><value>Codes de déontologie des ingénieurs et des géoscientifiques</value></data>
+  <data name="Common dilemmas &amp; making ethical decisions" xml:space="preserve"><value>Dilemmes courants et prise de décisions éthiques</value></data>
+  <data name="Accountability, workplace issues &amp; standards of practice" xml:space="preserve"><value>Responsabilité, questions liées au milieu de travail et normes d'exercice</value></data>
+  <data name="Responsibilities to employers &amp; clients; conflict of interest" xml:space="preserve"><value>Responsabilités envers les employeurs et les clients; conflits d'intérêts</value></data>
+  <data name="Relations with others; statutory &amp; non-statutory standards" xml:space="preserve"><value>Relations avec autrui; normes légales et non légales</value></data>
+  <data name="Risk management, insurance &amp; due diligence" xml:space="preserve"><value>Gestion des risques, assurance et diligence raisonnable</value></data>
+  <data name="Environmental responsibility &amp; software liability" xml:space="preserve"><value>Responsabilité environnementale et responsabilité liée aux logiciels</value></data>
+  <data name="Document authentication; duty to inform &amp; whistleblowing" xml:space="preserve"><value>Authentification des documents; devoir d'informer et dénonciation</value></data>
+  <data name="The Canadian legal system" xml:space="preserve"><value>Le système juridique canadien</value></data>
+  <data name="Contract law — elements, principles &amp; applications" xml:space="preserve"><value>Droit des contrats — éléments, principes et applications</value></data>
+  <data name="Tort law — negligence &amp; misrepresentation" xml:space="preserve"><value>Responsabilité délictuelle — négligence et déclaration inexacte</value></data>
+  <data name="Business, employment &amp; labour law" xml:space="preserve"><value>Droit des affaires, de l'emploi et du travail</value></data>
+  <data name="Dispute resolution" xml:space="preserve"><value>Règlement des différends</value></data>
+  <data name="Intellectual property; expert witness; liens; OH&amp;S; privacy" xml:space="preserve"><value>Propriété intellectuelle; témoin expert; privilèges; SST; vie privée</value></data>
+  <data name="The Act, regulations &amp; bylaws" xml:space="preserve"><value>La loi, les règlements et les règlements administratifs</value></data>
+  <data name="Admission to the professions" xml:space="preserve"><value>Admission aux professions</value></data>
+  <data name="Illegal practice &amp; misuse of title" xml:space="preserve"><value>Exercice illégal et usurpation de titre</value></data>
+  <data name="Professional &amp; technical societies" xml:space="preserve"><value>Ordres professionnels et sociétés techniques</value></data>
+  <data name="Discipline procedures" xml:space="preserve"><value>Procédures disciplinaires</value></data>
+  <data name="Practice review of individuals" xml:space="preserve"><value>Examen de l'exercice des personnes</value></data>
+  <data name="Practice review of firms" xml:space="preserve"><value>Examen de l'exercice des firmes</value></data>
+  <data name="Continuing professional development (CPD)" xml:space="preserve"><value>Perfectionnement professionnel continu (PPC)</value></data>
+  <data name="Google sign-in was cancelled or failed. Please try again." xml:space="preserve"><value>La connexion avec Google a été annulée ou a échoué. Veuillez réessayer.</value></data>
+  <data name="Error loading external login information." xml:space="preserve"><value>Impossible de charger les informations de connexion Google. Veuillez réessayer.</value></data>
+  <data name="Email not provided by external login provider." xml:space="preserve"><value>Google n'a pas fourni d'adresse courriel. Veuillez autoriser l'accès à votre courriel ou créer un compte.</value></data>
+  <data name="Failed to create user account." xml:space="preserve"><value>Impossible de créer le compte. Veuillez réessayer.</value></data>
+  <data name="Failed to link external login." xml:space="preserve"><value>Impossible d'associer votre compte Google. Veuillez réessayer.</value></data>
+  <data name="RESET" xml:space="preserve"><value>RÉINIT.</value></data>
+  <data name="DONE" xml:space="preserve"><value>TERMINÉ</value></data>
+  <data name="CHECK" xml:space="preserve"><value>VÉRIFIER</value></data>
+  <data name="CALIBRATED" xml:space="preserve"><value>CALIBRÉ</value></data>
+  <data name="ENROLL" xml:space="preserve"><value>INSCRIPTION</value></data>
+  <data name="RECOVER" xml:space="preserve"><value>RÉCUPÉRER</value></data>
+  <data name="8 CHARS" xml:space="preserve"><value>8 CAR.</value></data>
+  <data name="{0} min read" xml:space="preserve"><value>{0} min de lecture</value></data>
+  <data name="Upload failed. Please try again." xml:space="preserve"><value>Le téléversement a échoué. Veuillez réessayer.</value></data>
+  <data name="Issue the refund to this student now?" xml:space="preserve"><value>Émettre le remboursement à cet étudiant maintenant?</value></data>
+  <data name="CRA · GST/HST" xml:space="preserve"><value>ARC · TPS/TVH</value></data>
+  <data name="Question text is too long." xml:space="preserve"><value>Le texte de la question est trop long.</value></data>
+  <data name="Name is required." xml:space="preserve"><value>Le nom est requis.</value></data>
+  <data name="Name cannot exceed 120 characters." xml:space="preserve"><value>Le nom ne peut pas dépasser 120 caractères.</value></data>
+  <data name="Title cannot exceed 120 characters." xml:space="preserve"><value>Le titre ne peut pas dépasser 120 caractères.</value></data>
+  <data name="This email can't be used as a username. Please use a different address." xml:space="preserve"><value>Cette adresse courriel ne peut pas servir de nom d'utilisateur. Veuillez en utiliser une autre.</value></data>
+  <data name="This Google account is already linked to another user." xml:space="preserve"><value>Ce compte Google est déjà associé à un autre utilisateur.</value></data>
+  <data name="Your account was changed elsewhere. Please try again." xml:space="preserve"><value>Votre compte a été modifié ailleurs. Veuillez réessayer.</value></data>
+  <data name="Something went wrong. Please try again." xml:space="preserve"><value>Une erreur s'est produite. Veuillez réessayer.</value></data>
+  <data name="NPPE Prep — {0}" xml:space="preserve"><value>NPPE Prep — {0}</value></data>
+  <data name="Unlocks {0} practice exams ({1} attempts each) and full study materials." xml:space="preserve"><value>Débloque {0} examens pratiques ({1} tentatives chacun) et tout le matériel d'étude.</value></data>
 </root>

@@ -79,7 +79,7 @@ namespace NPPE.Web.Pages.Admin.Exams.Questions
             public Guid ExamId { get; set; }
 
             [Required(ErrorMessage = "Question text is required.")]
-            [StringLength(2000)]
+            [StringLength(2000, ErrorMessage = "Question text is too long.")]
             public string Text { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "Feedback for correct answer is required.")]

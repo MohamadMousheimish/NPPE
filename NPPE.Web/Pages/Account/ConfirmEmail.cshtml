@@ -16,7 +16,7 @@
             <circle cx="64" cy="64" r="52" stroke="var(--line-dark)" stroke-width="6" stroke-dasharray="1 7.6"></circle>
             <circle class="arc" cx="64" cy="64" r="44"></circle>
             <text class="lbl" x="64" y="63">NPPE</text>
-            <text class="sub" x="64" y="76">@(Model.Succeeded ? "READY" : "CHECK")</text>
+            <text class="sub" x="64" y="76">@(Model.Succeeded ? SharedLocalizer["READY"] : SharedLocalizer["CHECK"])</text>
         </svg>
 
         <div class="wordmark">
