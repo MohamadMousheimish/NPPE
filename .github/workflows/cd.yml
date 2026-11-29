@@ -27,7 +27,7 @@ jobs:
   deploy:
     # Inert until the target Web App is configured.
     if: ${{ vars.AZURE_WEBAPP_NAME != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: production
       url: ${{ steps.deploy.outputs.webapp-url }}
