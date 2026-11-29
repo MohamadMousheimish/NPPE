@@ -48,7 +48,8 @@
             <p class="sub" style="--i:2">
                 @if (!string.IsNullOrEmpty(Model.Email))
                 {
-                    @Html.Raw(SharedLocalizer["We sent a confirmation link to <strong>{0}</strong>. Click it to activate your account.", Model.Email])
+                    @* Email comes from the query string: HTML-encode it before it goes into the raw template. *@
+                    @Html.Raw(SharedLocalizer["We sent a confirmation link to <strong>{0}</strong>. Click it to activate your account.", Html.Encode(Model.Email)])
                 }
                 else
                 {

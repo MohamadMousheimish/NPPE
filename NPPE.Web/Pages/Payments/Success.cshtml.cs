@@ -32,6 +32,11 @@ namespace NPPE.Web.Pages.Payments
 
         public async Task OnGetAsync(string? session_id)
         {
+            // ReturnUrl is rendered as a link: only allow same-site relative paths, never an
+            // off-site URL or a "javascript:" URL.
+            if (!string.IsNullOrEmpty(ReturnUrl) && !Url.IsLocalUrl(ReturnUrl))
+                ReturnUrl = null;
+
             if (string.IsNullOrEmpty(session_id))
                 return;
 
