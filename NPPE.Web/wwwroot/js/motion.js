@@ -121,11 +121,21 @@
     if (!els.length) return;
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     function set(el, sel, v) { var n = el.querySelector(sel); if (n) n.textContent = v; }
+    // Reload once when a target is reached while the page is open, so the server can render
+    // the next sitting. Only if the target was still in the future at load — if the visitor's
+    // clock disagrees with the server's, this can't turn into a reload loop.
+    var loadedAt = Date.now();
+    var reloading = false;
+
     function tick() {
         var now = Date.now();
         els.forEach(function (el) {
             var target = Date.parse(el.getAttribute("data-target"));
             var diff = Math.max(0, target - now);
+            if (diff === 0 && target > loadedAt && !reloading) {
+                reloading = true;
+                window.setTimeout(function () { window.location.reload(); }, 1500);
+            }
             var s = Math.floor(diff / 1000);
             var d = Math.floor(s / 86400); s -= d * 86400;
             var h = Math.floor(s / 3600); s -= h * 3600;
