@@ -217,6 +217,47 @@
     </div>
 </section>
 
+<!-- ===== PRICING ===== -->
+@* Driven by PricingPlans.Packs (same source as checkout and /Payments/Pricing), so the
+   prices shown here can never drift from what Stripe charges. *@
+<section class="lp-pricing" id="pricing">
+    <div class="lp-head" data-reveal>
+        <span class="eyebrow eyebrow--signal">@SharedLocalizer["Pricing"]</span>
+        <h2>@SharedLocalizer["Simple, one-time pricing"]</h2>
+        <p>@SharedLocalizer["Buy once, no subscription. Each pack unlocks a set of full practice exams plus the complete Study Hub."]</p>
+    </div>
+    <div class="plans" data-reveal data-stagger>
+        @{ var lpFeatured = NPPE.Domain.Constants.PricingPlans.Packs.OrderByDescending(p => p.ExamCount).FirstOrDefault(); }
+        @foreach (var pack in NPPE.Domain.Constants.PricingPlans.Packs)
+        {
+            var isFeatured = lpFeatured != null && pack.Id == lpFeatured.Id;
+            <div class="plan lift @(isFeatured ? "feat" : "")">
+                @if (isFeatured)
+                {
+                    <span class="badge">@SharedLocalizer["Best value"]</span>
+                }
+                <span class="eyebrow @(isFeatured ? "eyebrow--signal" : "")">@SharedLocalizer[pack.Name]</span>
+                <div class="price"><span class="cur">CAD</span>@(pack.PriceCents / 100)</div>
+                <p class="plan-sub">@SharedLocalizer["{0} full practice exams · {1} attempts each", pack.ExamCount, NPPE.Domain.Constants.PricingPlans.AttemptsPerExam]</p>
+                <ul class="feat-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4 4 10-10"/></svg> @SharedLocalizer["{0} full-length NPPE practice exams", pack.ExamCount]</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4 4 10-10"/></svg> @SharedLocalizer["{0} attempts on every exam", NPPE.Domain.Constants.PricingPlans.AttemptsPerExam]</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4 4 10-10"/></svg> @SharedLocalizer["Full Study Hub — all six weighted sections"]</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4 4 10-10"/></svg> @SharedLocalizer["Worked explanations on every question"]</li>
+                </ul>
+                <a class="btn @(isFeatured ? "btn--primary" : "btn--ghost") btn--block" asp-page="/Account/Register" asp-route-returnUrl="/Payments/Pricing">@SharedLocalizer["Create account to get the {0}", SharedLocalizer[pack.Name].Value] <span class="arrow">&rarr;</span></a>
+            </div>
+        }
+    </div>
+    <p class="lp-pricing__note" data-reveal>
+        @SharedLocalizer["Fresh exams are added regularly — your pack always unlocks our newest material. Secure checkout by Stripe."]
+        <br />
+        <a asp-page="/Refund">@SharedLocalizer["Full refund within 7 days if you haven't started an exam."]</a>
+        <span class="lp-cd__sep">·</span>
+        <a asp-page="/Try">@SharedLocalizer["Try 3 free questions"] &rarr;</a>
+    </p>
+</section>
+
 @if (Model != null && Model.Any())
 {
     <!-- ===== REVIEWS ===== -->

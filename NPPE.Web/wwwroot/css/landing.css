@@ -7,8 +7,14 @@
 .lp-head p { color: var(--slate); font-size: 1.05rem; line-height: 1.65; margin: 0; }
 
 /* section rhythm */
-.lp-band, .lp-how, .lp-inside, .lp-sections, .lp-why, .lp-watch-sec, .lp-faq { padding: clamp(3rem, 7vw, 5.5rem) 1.5rem; max-width: 1120px; margin: 0 auto; }
-.lp-how, .lp-sections, .lp-why, .lp-watch-sec, .lp-faq { border-top: 1px solid var(--line); }
+.lp-band, .lp-how, .lp-inside, .lp-sections, .lp-why, .lp-pricing, .lp-watch-sec, .lp-faq { padding: clamp(3rem, 7vw, 5.5rem) 1.5rem; max-width: 1120px; margin: 0 auto; }
+.lp-how, .lp-sections, .lp-why, .lp-pricing, .lp-watch-sec, .lp-faq { border-top: 1px solid var(--line); }
+
+/* pricing (cards reuse the app's .plans/.plan styles from the Pricing page) */
+.lp-pricing .plan { position: relative; text-align: left; }
+.lp-pricing__note { text-align: center; margin: 1.8rem auto 0; max-width: 62ch; font-size: .88rem; line-height: 1.8; color: var(--slate-2); }
+.lp-pricing__note a { color: var(--ink); border-bottom: 1px solid var(--signal); }
+.lp-pricing__note a:hover { color: var(--signal); }
 
 /* ---- HERO ---- */
 .lp-hero { position: relative; overflow: hidden; margin: -1px -1px 0; padding: clamp(4rem, 10vw, 8rem) 1.5rem clamp(2.5rem, 5vw, 4rem); background: var(--ink); color: var(--paper); text-align: center; border-bottom: 3px solid var(--signal); }

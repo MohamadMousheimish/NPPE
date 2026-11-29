@@ -58,11 +58,11 @@
             }
             else if (pricingAuthed)
             {
-                <button class="btn @(isFeatured ? "btn--primary" : "btn--ghost") btn--block" type="submit">@SharedLocalizer["Get the {0}", pack.Name] <span class="arrow">&rarr;</span></button>
+                <button class="btn @(isFeatured ? "btn--primary" : "btn--ghost") btn--block" type="submit">@SharedLocalizer["Get the {0}", SharedLocalizer[pack.Name].Value] <span class="arrow">&rarr;</span></button>
             }
             else
             {
-                <a class="btn @(isFeatured ? "btn--primary" : "btn--ghost") btn--block" asp-page="/Account/Register" asp-route-returnUrl="/Payments/Pricing">@SharedLocalizer["Create account to get the {0}", pack.Name] <span class="arrow">&rarr;</span></a>
+                <a class="btn @(isFeatured ? "btn--primary" : "btn--ghost") btn--block" asp-page="/Account/Register" asp-route-returnUrl="/Payments/Pricing">@SharedLocalizer["Create account to get the {0}", SharedLocalizer[pack.Name].Value] <span class="arrow">&rarr;</span></a>
             }
         </form>
     }

@@ -1709,4 +1709,8 @@
   <data name="You've already unlocked every exam we currently offer — new exams are added regularly." xml:space="preserve"><value>Vous avez déjà débloqué tous les examens que nous offrons actuellement — de nouveaux examens sont ajoutés régulièrement.</value></data>
   <data name="Only {0} exam(s) you haven't unlocked are available right now, so larger packs are unavailable for your account." xml:space="preserve"><value>Seulement {0} examen(s) que vous n'avez pas encore débloqué(s) sont disponibles pour le moment; les forfaits plus grands ne sont donc pas offerts pour votre compte.</value></data>
   <data name="Not enough new exams available" xml:space="preserve"><value>Pas assez de nouveaux examens disponibles</value></data>
+  <data name="Simple, one-time pricing" xml:space="preserve"><value>Une tarification simple et unique</value></data>
+  <data name="Full refund within 7 days if you haven't started an exam." xml:space="preserve"><value>Remboursement complet dans les 7 jours si vous n'avez commencé aucun examen.</value></data>
+  <data name="2-Exam Pack" xml:space="preserve"><value>forfait de 2 examens</value></data>
+  <data name="3-Exam Pack" xml:space="preserve"><value>forfait de 3 examens</value></data>
 </root>
