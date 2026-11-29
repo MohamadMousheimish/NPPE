@@ -497,7 +497,7 @@
   <data name="Pending" xml:space="preserve"><value>En attente</value></data>
   <data name="Failed" xml:space="preserve"><value>Échoué</value></data>
   <data name="No payments yet" xml:space="preserve"><value>Aucun paiement pour l'instant</value></data>
-  <data name="Your transactions will appear here once you subscribe or buy access." xml:space="preserve"><value>Vos transactions apparaîtront ici une fois que vous vous abonnez ou achetez l'accès.</value></data>
+  <data name="Your transactions will appear here once you buy an exam pack." xml:space="preserve"><value>Vos transactions apparaîtront ici une fois que vous aurez acheté un forfait d'examens.</value></data>
   <data name="Back to billing" xml:space="preserve"><value>Retour à la facturation</value></data>
   <!-- Legal / error -->
   <data name="Legal" xml:space="preserve"><value>Mentions légales</value></data>
@@ -641,7 +641,7 @@
   <data name="The CA$30,000 &lt;em&gt;threshold&lt;/em&gt;" xml:space="preserve"><value>Le &lt;em&gt;seuil&lt;/em&gt; de 30 000 $ CA</value></data>
   <data name="When it turns red, here's the play:" xml:space="preserve"><value>Quand la jauge passe au rouge, voici la marche à suivre :</value></data>
   <data name="Register with the CRA for a Business Number + GST/HST account (free, online). Add QST separately if you sell into Quebec." xml:space="preserve"><value>Inscrivez-vous auprès de l'ARC pour obtenir un numéro d'entreprise et un compte TPS/TVH (gratuit, en ligne). Ajoutez la TVQ séparément si vous vendez au Québec.</value></data>
-  <data name="Decide pricing — add tax on top of CA$29 / CA$9.99, or treat the price as tax-inclusive." xml:space="preserve"><value>Choisissez la tarification — ajoutez la taxe au 29 $ / 9,99 $ CA, ou considérez le prix comme taxe incluse.</value></data>
+  <data name="Decide pricing — add tax on top of your exam-pack prices, or treat the price as tax-inclusive." xml:space="preserve"><value>Choisissez la tarification — ajoutez la taxe au prix de vos forfaits d'examens, ou considérez le prix comme taxe incluse.</value></data>
   <data name="Turn on Stripe Tax so the right rate is applied automatically by province, then file &amp; remit on the CRA's schedule." xml:space="preserve"><value>Activez Stripe Tax pour appliquer automatiquement le bon taux par province, puis produisez et versez selon le calendrier de l'ARC.</value></data>
   <data name="Not tax advice — confirm timing and rates with a CPA and the CRA." xml:space="preserve"><value>Ceci n'est pas un conseil fiscal — confirmez les délais et les taux avec un comptable et l'ARC.</value></data>
   <data name="Close" xml:space="preserve"><value>Fermer</value></data>

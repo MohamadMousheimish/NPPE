@@ -1,6 +1,6 @@
 namespace NPPE.Domain.Enums;
 
-/// <summary>Lifecycle of a student's 10% completion reward.</summary>
+/// <summary>Lifecycle of a student's completion reward (Rewards:RefundPercent, default 5%).</summary>
 public enum RewardStatus
 {
     /// <summary>Student claimed it (left a review); awaiting admin approval.</summary>

@@ -28,14 +28,7 @@ public static class PricingPlans
     public static string PackProductDescription(ExamPack pack) =>
         $"Unlocks {pack.ExamCount} practice exams ({AttemptsPerExam} attempts each) and full study materials.";
 
-    // ── Legacy (retired subscription / one-time-lifetime). Kept only so the old,
-    //    now-unused checkout commands still compile; removed when those are deleted. ──
-    public const decimal OneTimePrice = 29.00m;
-    public const long OneTimePriceCents = 2900;
+    /// <summary>Legacy (retired) monthly subscription price — only used to value any
+    /// pre-pivot subscription records on the finance dashboard (MRR).</summary>
     public const decimal MonthlyPrice = 9.99m;
-    public const long MonthlyPriceCents = 999;
-    public const string OneTimeProductName = "NPPE Exam Prep Full Access";
-    public const string OneTimeProductDescription = "One-time payment for unlimited exam attempts";
-    public const string MonthlyProductName = "NPPE Exam Prep Monthly";
-    public const string MonthlyProductDescription = "Monthly subscription for unlimited exam attempts";
 }

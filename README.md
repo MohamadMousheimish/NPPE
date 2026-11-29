@@ -24,33 +24,37 @@ and role/policy-based authorization.
 
 ```
 AppUser (IdentityUser)  ──1:M──> ExamAttempt ──1:M──> AttemptedAnswer
-   │  IsPremium, Stripe* fields             Score, TakenAt
-   └──1:M──> Payment
+   │                                        Score, TakenAt
+   ├──1:M──> Payment (ExamPack, ExamsPurchased)
+   ├──1:M──> ExamUnlock (one per exam, AttemptsAllowed)
+   ├──0:1──> Feedback (review)  ──> CompletionReward (partial refund)
 
 Exam ──1:M──> Question ──1:M──> AnswerOption (A–D, one IsCorrect)
- IsActive       Explanation for correct / incorrect
+ IsActive       Explanation for correct / incorrect, optional *Fr translations
 ```
 
 ## Roles & access
 
-- **Admin** — manage exams, questions, and answer options.
-- **Student** — take exams (requires premium), view results and history, manage billing.
-- **Premium** access is gated on the live `AppUser.IsPremium` flag, which is set
-  and revoked by Stripe webhooks. It is intentionally *not* an auth policy so that
-  a purchase takes effect immediately without re-login.
+- **Admin** — manage exams/questions (incl. .docx import and French import),
+  finance dashboard, review moderation, and completion-reward approval.
+- **Student** — take unlocked exams, view results and history, study hub, billing.
+- **Access** is gated per exam by `ExamUnlock` rows (checked live at the point of use,
+  not as an auth policy, so a purchase takes effect without re-login). Any unlock
+  also opens the Study Hub.
 
 ## Payments (Stripe)
 
-Two plans, both in CAD (see `NPPE.Domain/Constants/PricingPlans.cs`):
+One-time exam packs in CAD (see `NPPE.Domain/Constants/PricingPlans.cs`):
 
-- **One-time** — CA$29.00, permanent access.
-- **Monthly subscription** — CA$9.99/month.
+- **2-Exam Pack** — CA$80.
+- **3-Exam Pack** — CA$100.
 
-Flow: a `Pending` `Payment` row is created up front, the user is redirected to
-Stripe Checkout, and the signed webhook at `POST /Payments/Webhook`
-(`checkout.session.completed`, `customer.subscription.updated|deleted`,
-`invoice.payment_failed`) reconciles payment/subscription state and toggles
-`IsPremium`.
+Each pack unlocks the newest N active exams the student doesn't already have, with
+2 attempts per exam. Flow: a `Pending` `Payment` row is created up front, the user is
+redirected to Stripe Checkout, and the grant runs exactly once — from whichever of the
+success page or the signed webhook at `POST /Payments/Webhook`
+(`checkout.session.completed`) wins an atomic Pending → Succeeded claim. Legacy
+subscription events are still reconciled for any pre-pivot records.
 
 ## Prerequisites
 

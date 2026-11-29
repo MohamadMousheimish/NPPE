@@ -47,7 +47,7 @@ public class ApproveCompletionRewardCommandHandler : IRequestHandler<ApproveComp
 
         foreach (var p in packPayments)
         {
-            var cents = (long)Math.Round(p.Amount * percent, MidpointRounding.AwayFromZero); // Amount(dollars) * percent = 10%-of-Amount in cents
+            var cents = (long)Math.Round(p.Amount * percent, MidpointRounding.AwayFromZero); // Amount(dollars) * percent = percent%-of-Amount, in cents
             if (cents <= 0) continue;
             lastRefundId = await _refunds.RefundBySessionAsync(p.StripeSessionId, cents, ct);
             refundedTotal += cents / 100m;

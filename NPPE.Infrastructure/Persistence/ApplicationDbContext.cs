@@ -122,7 +122,7 @@ public class ApplicationDbContext : IdentityDbContext<AppUser>
                   .OnDelete(DeleteBehavior.SetNull);
         });
 
-        // Completion rewards (10% back for finishing all exams + a review)
+        // Completion rewards (RefundPercent back — default 5% — for finishing all exams + a review)
         builder.Entity<CompletionReward>(entity =>
         {
             entity.HasIndex(r => r.UserId).IsUnique();   // one reward per student

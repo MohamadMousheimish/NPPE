@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -7,7 +6,6 @@ using Microsoft.Extensions.Localization;
 using NPPE.Domain.Entities;
 using NPPE.Web.Resources;
 using System.ComponentModel.DataAnnotations;
-using System.Security.Claims;
 
 namespace NPPE.Web.Pages.Account
 {
@@ -15,13 +13,11 @@ namespace NPPE.Web.Pages.Account
     public class LoginModel : PageModel
     {
         private readonly SignInManager<AppUser> _signInManager;
-        private readonly UserManager<AppUser> _userManager;
         private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public LoginModel(SignInManager<AppUser> signInManager, UserManager<AppUser> userManager, IStringLocalizer<SharedResource> localizer)
+        public LoginModel(SignInManager<AppUser> signInManager, IStringLocalizer<SharedResource> localizer)
         {
             _signInManager = signInManager;
-            _userManager = userManager;
             _localizer = localizer;
         }
 
@@ -54,25 +50,7 @@ namespace NPPE.Web.Pages.Account
 
             if (result.Succeeded)
             {
-                var user = await _userManager.FindByEmailAsync(Input.Email);
-                if (user != null)
-                {
-                    var claims = new List<Claim>
-                    {
-                        new(ClaimTypes.NameIdentifier, user.Id),
-                        new(ClaimTypes.Name, $"{user.FirstName} {user.LastName}".Trim()),
-                        new(ClaimTypes.Email, user.Email!)
-                    };
-
-                    var identity = new ClaimsIdentity(claims, "custom");
-                    var principal = new ClaimsPrincipal(identity);
-
-                    await HttpContext.SignInAsync(principal, new AuthenticationProperties
-                    {
-                        IsPersistent = Input.RememberMe
-                    });
-                }
-
+                // PasswordSignInAsync has already issued the Identity auth cookie.
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return LocalRedirect(returnUrl);
                 else
