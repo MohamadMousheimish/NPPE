@@ -23,6 +23,7 @@ public class IndexModel : PageModel
     private readonly UserManager<AppUser> _userManager;
     private readonly IExamAttemptRepository _examAttemptRepository;
     private readonly IExamRepository _examRepository;
+    private readonly IExamUnlockRepository _examUnlockRepository;
     private readonly IMediator _mediator;
 
     public IndexModel(
@@ -31,6 +32,7 @@ public class IndexModel : PageModel
         UserManager<AppUser> userManager,
         IExamAttemptRepository examAttemptRepository,
         IExamRepository examRepository,
+        IExamUnlockRepository examUnlockRepository,
         IMediator mediator)
     {
         _logger = logger;
@@ -38,6 +40,7 @@ public class IndexModel : PageModel
         _userManager = userManager;
         _examAttemptRepository = examAttemptRepository;
         _examRepository = examRepository;
+        _examUnlockRepository = examUnlockRepository;
         _mediator = mediator;
     }
 
@@ -100,8 +103,17 @@ public class IndexModel : PageModel
             }
         }
 
-        var allExams = await _examRepository.GetAllAsync();
-        TotalExamsAvailable = allExams.Count();
+        // Admins: the live (active) catalogue. Students: the active exams they've unlocked
+        // and can actually open — never deactivated exams.
+        if (IsAdmin || user == null)
+        {
+            TotalExamsAvailable = (await _examRepository.GetActiveExamsAsync()).Count;
+        }
+        else
+        {
+            TotalExamsAvailable = (await _examUnlockRepository.GetForUserAsync(user.Id))
+                .Count(u => u.Exam != null && u.Exam.IsActive);
+        }
 
         return Page();
     }

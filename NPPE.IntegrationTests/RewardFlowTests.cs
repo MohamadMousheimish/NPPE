@@ -22,9 +22,11 @@ public class RewardFlowTests : IClassFixture<NppeWebAppFactory>
     private sealed class RefundStub : IPaymentRefundService
     {
         public long? LastAmountCents;
-        public Task<string> RefundBySessionAsync(string sessionId, long amountCents, CancellationToken ct = default)
+        public string? LastIdempotencyKey;
+        public Task<string> RefundBySessionAsync(string sessionId, long amountCents, string idempotencyKey, CancellationToken ct = default)
         {
             LastAmountCents = amountCents;
+            LastIdempotencyKey = idempotencyKey;
             return Task.FromResult("re_test_123");
         }
     }
@@ -99,6 +101,7 @@ public class RewardFlowTests : IClassFixture<NppeWebAppFactory>
         }
 
         Assert.Equal(400, stub.LastAmountCents);
+        Assert.StartsWith("reward_", stub.LastIdempotencyKey);
         using (var scope = app.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();

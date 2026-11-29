@@ -40,8 +40,11 @@ namespace NPPE.Web.Pages.Account
                 var completedAttempts = attempts.ToList();
 
                 ExamsCompleted = completedAttempts.Count;
+                // Average percentage score across attempts (raw correct counts aren't
+                // comparable between exams of different lengths).
                 AverageScore = completedAttempts.Count > 0
-                    ? (int)completedAttempts.Average(a => a.Score)
+                    ? (int)Math.Round(completedAttempts.Average(a =>
+                        a.TotalQuestions > 0 ? a.Score * 100.0 / a.TotalQuestions : 0))
                     : 0;
             }
             else

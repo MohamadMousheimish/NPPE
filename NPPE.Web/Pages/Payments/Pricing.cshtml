@@ -15,12 +15,27 @@
     </div>
 </div>
 
+@if (Model.AvailableNewExams is int avail && avail < PricingPlans.Packs.Max(p => p.ExamCount))
+{
+    <div class="alert @(Model.PackUnavailable ? "alert--fail" : "alert--info")" data-reveal style="max-width:720px; margin:0 auto 1.6rem; text-align:center">
+        @if (avail == 0)
+        {
+            @SharedLocalizer["You've already unlocked every exam we currently offer — new exams are added regularly."]
+        }
+        else
+        {
+            @SharedLocalizer["Only {0} exam(s) you haven't unlocked are available right now, so larger packs are unavailable for your account.", avail]
+        }
+    </div>
+}
+
 <div class="plans" data-reveal data-stagger>
     @{ var featured = PricingPlans.Packs.OrderByDescending(p => p.ExamCount).FirstOrDefault(); }
     @foreach (var pack in PricingPlans.Packs)
     {
         var isFeatured = featured != null && pack.Id == featured.Id;
         var dollars = (pack.PriceCents / 100).ToString();
+        var packFits = Model.AvailableNewExams is not int left || left >= pack.ExamCount;
         <form method="post" class="plan lift @(isFeatured ? "feat" : "")">
             <input type="hidden" name="packId" value="@pack.Id" />
             <input type="hidden" asp-for="ReturnUrl" />
@@ -37,7 +52,11 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4 4 10-10"/></svg> @SharedLocalizer["Full Study Hub — all six weighted sections"]</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4 4 10-10"/></svg> @SharedLocalizer["Worked explanations on every question"]</li>
             </ul>
-            @if (pricingAuthed)
+            @if (pricingAuthed && !packFits)
+            {
+                <button class="btn btn--ghost btn--block" type="button" disabled>@SharedLocalizer["Not enough new exams available"]</button>
+            }
+            else if (pricingAuthed)
             {
                 <button class="btn @(isFeatured ? "btn--primary" : "btn--ghost") btn--block" type="submit">@SharedLocalizer["Get the {0}", pack.Name] <span class="arrow">&rarr;</span></button>
             }

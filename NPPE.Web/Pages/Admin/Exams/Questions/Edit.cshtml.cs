@@ -39,33 +39,16 @@ namespace NPPE.Web.Pages.Admin.Exams.Questions
                 Text = question.Text,
                 ExplanationForCorrect = question.ExplanationForCorrect,
                 ExplanationForIncorrect = question.ExplanationForIncorrect,
-                Options = question.Options.Select(o => new OptionInput
-                {
-                    Id = o.Id,
-                    Text = o.Text,
-                    IsCorrect = o.IsCorrect
-                }).OrderBy(o => o.Id).ToList() // Keep order consistent
+                // Same order (and letters) the admin details page and students see.
+                Options = question.Options
+                    .Select(o => new OptionInput { Id = o.Id, Text = o.Text, IsCorrect = o.IsCorrect })
+                    .Take(4)
+                    .ToList()
             };
 
-            // Ensure exactly 4 options (pad with empty if needed)
-            var loadedOptions = question.Options
-                .Select(o => new OptionInput
-                {
-                    Id = o.Id,
-                    Text = o.Text,
-                    IsCorrect = o.IsCorrect
-                })
-                .OrderBy(o => o.Id) // or by creation order if you store it
-                .ToList();
-
             // Pad to 4 if missing (shouldn't happen, but safe)
-            while (loadedOptions.Count < 4)
-            {
-                loadedOptions.Add(new OptionInput());
-            }
-
-            // Truncate to 4 if somehow more (shouldn't happen)
-            Input.Options = loadedOptions.Take(4).ToList();
+            while (Input.Options.Count < 4)
+                Input.Options.Add(new OptionInput());
 
             return Page();
         }

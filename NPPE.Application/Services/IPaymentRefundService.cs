@@ -5,6 +5,7 @@ namespace NPPE.Application.Services;
 public interface IPaymentRefundService
 {
     /// <summary>Partially (or fully) refund the payment behind a Checkout Session.
-    /// Returns the Stripe refund id.</summary>
-    Task<string> RefundBySessionAsync(string stripeSessionId, long amountCents, CancellationToken ct = default);
+    /// Returns the Stripe refund id. <paramref name="idempotencyKey"/> makes a retried call
+    /// return the original refund instead of refunding the payment a second time.</summary>
+    Task<string> RefundBySessionAsync(string stripeSessionId, long amountCents, string idempotencyKey, CancellationToken ct = default);
 }

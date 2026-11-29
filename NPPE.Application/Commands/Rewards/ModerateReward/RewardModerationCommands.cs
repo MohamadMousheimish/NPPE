@@ -49,7 +49,10 @@ public class ApproveCompletionRewardCommandHandler : IRequestHandler<ApproveComp
         {
             var cents = (long)Math.Round(p.Amount * percent, MidpointRounding.AwayFromZero); // Amount(dollars) * percent = percent%-of-Amount, in cents
             if (cents <= 0) continue;
-            lastRefundId = await _refunds.RefundBySessionAsync(p.StripeSessionId, cents, ct);
+            // Keyed per reward + payment: if an approval fails midway and the admin retries,
+            // payments already refunded return the same refund instead of a second one.
+            lastRefundId = await _refunds.RefundBySessionAsync(
+                p.StripeSessionId, cents, $"reward_{reward.Id}_{p.Id}", ct);
             refundedTotal += cents / 100m;
         }
 

@@ -24,6 +24,9 @@ public class CreateQuestionCommandHandler : IRequestHandler<CreateQuestionComman
         if (correctCount != 1)
             throw new ArgumentException("Exactly one answer must be marked as correct.");
 
+        if (request.Options.Count != 4)
+            throw new ArgumentException("Exactly 4 answer options are required.");
+
         var question = new Question
         {
             Text = request.Text,
@@ -32,12 +35,15 @@ public class CreateQuestionCommandHandler : IRequestHandler<CreateQuestionComman
             ExplanationForIncorrect = request.ExplanationForIncorrect
         };
 
-        foreach (var opt in request.Options)
+        // Stored labels are assigned A, B, C, D by position — never trusted from the
+        // client — so ordering and French imports (matched by label) stay stable.
+        for (var i = 0; i < request.Options.Count; i++)
         {
+            var opt = request.Options[i];
             question.Options.Add(new AnswerOption
             {
                 Text = opt.Text,
-                Label = opt.Label,
+                Label = (char)('A' + i),
                 IsCorrect = opt.IsCorrect
             });
         }

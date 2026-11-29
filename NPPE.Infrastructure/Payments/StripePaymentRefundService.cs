@@ -12,7 +12,7 @@ public class StripePaymentRefundService : IPaymentRefundService
     private readonly IConfiguration _config;
     public StripePaymentRefundService(IConfiguration config) => _config = config;
 
-    public async Task<string> RefundBySessionAsync(string stripeSessionId, long amountCents, CancellationToken ct = default)
+    public async Task<string> RefundBySessionAsync(string stripeSessionId, long amountCents, string idempotencyKey, CancellationToken ct = default)
     {
         if (amountCents <= 0) throw new ArgumentOutOfRangeException(nameof(amountCents));
         StripeConfiguration.ApiKey = _config["Stripe:SecretKey"];
@@ -28,7 +28,8 @@ public class StripePaymentRefundService : IPaymentRefundService
 
         var refund = await new RefundService().CreateAsync(
             new RefundCreateOptions { PaymentIntent = paymentIntentId, Amount = amountCents },
-            cancellationToken: ct);
+            new RequestOptions { IdempotencyKey = idempotencyKey },
+            ct);
 
         return refund.Id;
     }

@@ -33,11 +33,6 @@ public class UpdateQuestionCommandHandler : IRequestHandler<UpdateQuestionComman
         if (question == null)
             throw new InvalidOperationException("Question not found.");
 
-        // Update question
-        question.Text = request.Text;
-        question.ExplanationForCorrect = request.ExplanationForCorrect;
-        question.ExplanationForIncorrect = request.ExplanationForIncorrect;
-
         // Fetch current option IDs for this question
         var currentOptions = await _answerOptionRepository.GetOptionsByQuestionIdAsync(request.Id);
         var currentOptionIds = currentOptions.Select(o => o.Id).ToHashSet();
@@ -73,6 +68,20 @@ public class UpdateQuestionCommandHandler : IRequestHandler<UpdateQuestionComman
             await _answerOptionRepository.DeleteAsync(opt);
         }
 
+        // Stored labels (A–D) are the identity French imports match options by, so an
+        // existing option keeps its valid stored label no matter what the editor posts
+        // (the editor shows display letters, which can differ once catch-alls sort last).
+        // Options without a valid label (new, or legacy blank) get the first free letter.
+        var kept = request.Options
+            .Where(o => o.Id.HasValue && o.Id != Guid.Empty)
+            .Select(o => currentOptions.First(c => c.Id == o.Id!.Value))
+            .Where(c => IsValidLabel(c.Label))
+            .GroupBy(c => c.Label)
+            .Select(g => g.First())
+            .ToList();
+        var used = kept.Select(c => c.Label).ToHashSet();
+        var free = new Queue<char>("ABCD".Where(l => !used.Contains(l)));
+
         // 2. Update existing options
         foreach (var optDto in request.Options)
         {
@@ -80,7 +89,8 @@ public class UpdateQuestionCommandHandler : IRequestHandler<UpdateQuestionComman
             {
                 var existingOpt = currentOptions.First(o => o.Id == optDto.Id.Value);
                 existingOpt.Text = optDto.Text;
-                existingOpt.Label = optDto.Label;
+                if (!kept.Contains(existingOpt))
+                    existingOpt.Label = free.Dequeue();
                 existingOpt.IsCorrect = optDto.IsCorrect;
                 await _answerOptionRepository.UpdateAsync(existingOpt);
             }
@@ -96,7 +106,7 @@ public class UpdateQuestionCommandHandler : IRequestHandler<UpdateQuestionComman
             {
                 QuestionId = request.Id,
                 Text = optDto.Text,
-                Label = optDto.Label,
+                Label = free.Dequeue(),
                 IsCorrect = optDto.IsCorrect
             };
             await _answerOptionRepository.AddAsync(newOpt);
@@ -104,4 +114,6 @@ public class UpdateQuestionCommandHandler : IRequestHandler<UpdateQuestionComman
 
         await _questionRepository.UpdateAsync(question);
     }
+
+    private static bool IsValidLabel(char label) => label is >= 'A' and <= 'D';
 }

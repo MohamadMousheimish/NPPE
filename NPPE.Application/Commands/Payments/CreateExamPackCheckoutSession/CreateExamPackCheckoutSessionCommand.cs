@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
+using NPPE.Application.Queries.Payments.GetAvailableNewExamCount;
 using NPPE.Application.Repositories;
 using NPPE.Domain.Constants;
 using NPPE.Domain.Entities;
@@ -24,21 +25,33 @@ public class CreateExamPackCheckoutSessionCommandHandler
     private readonly IPaymentRepository _paymentRepository;
     private readonly UserManager<AppUser> _userManager;
     private readonly IConfiguration _configuration;
+    private readonly IExamRepository _exams;
+    private readonly IExamUnlockRepository _unlocks;
 
     public CreateExamPackCheckoutSessionCommandHandler(
         IPaymentRepository paymentRepository,
         UserManager<AppUser> userManager,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        IExamRepository exams,
+        IExamUnlockRepository unlocks)
     {
         _paymentRepository = paymentRepository;
         _userManager = userManager;
         _configuration = configuration;
+        _exams = exams;
+        _unlocks = unlocks;
     }
 
     public async Task<string> Handle(CreateExamPackCheckoutSessionCommand request, CancellationToken ct)
     {
         var pack = PricingPlans.GetPack(request.PackId)
             ?? throw new InvalidOperationException($"Unknown exam pack '{request.PackId}'.");
+
+        // Never charge for exams we can't deliver: the granter only unlocks active exams the
+        // buyer doesn't already have, so the pack must fit within what's still available.
+        var available = await GetAvailableNewExamCountQueryHandler.CountAsync(request.UserId, _exams, _unlocks);
+        if (available < pack.ExamCount)
+            throw new PackUnavailableException(pack.Id, pack.ExamCount, available);
 
         StripeConfiguration.ApiKey = _configuration["Stripe:SecretKey"];
 
@@ -100,4 +113,14 @@ public class CreateExamPackCheckoutSessionCommandHandler
 
         return session.Url;
     }
+}
+
+/// <summary>Thrown when a pack asks for more exams than the buyer can still unlock.</summary>
+public class PackUnavailableException : InvalidOperationException
+{
+    public int Available { get; }
+
+    public PackUnavailableException(string packId, int requested, int available)
+        : base($"Pack '{packId}' needs {requested} new exam(s) but only {available} are available for this user.")
+        => Available = available;
 }

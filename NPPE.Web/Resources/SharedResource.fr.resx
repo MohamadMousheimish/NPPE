@@ -1706,4 +1706,7 @@
   <data name="See it for yourself" xml:space="preserve"><value>Constatez-le par vous-même</value></data>
   <data name="Try a few real questions free — no account needed — or explore what's included." xml:space="preserve"><value>Essayez gratuitement quelques vraies questions — sans compte — ou explorez ce qui est inclus.</value></data>
   <data name="See pricing" xml:space="preserve"><value>Voir les tarifs</value></data>
+  <data name="You've already unlocked every exam we currently offer — new exams are added regularly." xml:space="preserve"><value>Vous avez déjà débloqué tous les examens que nous offrons actuellement — de nouveaux examens sont ajoutés régulièrement.</value></data>
+  <data name="Only {0} exam(s) you haven't unlocked are available right now, so larger packs are unavailable for your account." xml:space="preserve"><value>Seulement {0} examen(s) que vous n'avez pas encore débloqué(s) sont disponibles pour le moment; les forfaits plus grands ne sont donc pas offerts pour votre compte.</value></data>
+  <data name="Not enough new exams available" xml:space="preserve"><value>Pas assez de nouveaux examens disponibles</value></data>
 </root>
