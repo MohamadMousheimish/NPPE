@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- NPPE Prep brand mark: signal-orange "N" in a signal-orange frame on graphite.
+       The N is a path (not text) so it renders without the web fonts. -->
+  <rect width="32" height="32" rx="5" fill="#17191F"/>
+  <rect x="3.5" y="3.5" width="25" height="25" rx="2" fill="none" stroke="#F0522A" stroke-width="2"/>
+  <path d="M11 22.5V9.5L21 22.5V9.5" fill="none" stroke="#F0522A" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>
